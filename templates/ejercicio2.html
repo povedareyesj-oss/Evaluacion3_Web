@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - Nombres</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <h1>Ejercicio 2</h1>
+    <h2>Comparación de nombres</h2>
+
+    <form method="POST" action="/ejercicio2">
+
+        <label>Nombre 1:</label>
+        <input type="text" name="nombre1" required>
+        <br><br>
+
+        <label>Nombre 2:</label>
+        <input type="text" name="nombre2" required>
+        <br><br>
+
+        <label>Nombre 3:</label>
+        <input type="text" name="nombre3" required>
+        <br><br>
+
+        <button type="submit">Enviar</button>
+
+    </form>
+
+    {% if nombre_largo is defined %}
+
+        <h2>Resultado</h2>
+
+        <p>Nombre más largo: {{ nombre_largo }}</p>
+
+        <p>Cantidad de caracteres: {{ cantidad }}</p>
+
+    {% endif %}
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <br>
+
+    <a href="/">Volver al menú principal</a>
+
+</body>
+</html>
